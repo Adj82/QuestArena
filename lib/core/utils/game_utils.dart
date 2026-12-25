@@ -6,20 +6,30 @@ import 'dart:convert';
 import '../../data/models/match_history_model.dart';
 
 class GameUtils {
-  // Decodes common HTML entities from the Open Trivia Database
+  static const _htmlEntities = {
+    'quot': '"', 'apos': "'", 'lt': '<', 'gt': '>', 'nbsp': ' ', 'shy': '',
+    'rsquo': "'", 'lsquo': "'", 'ldquo': '"', 'rdquo': '"',
+    'hellip': '...', 'ndash': '–', 'mdash': '—', 'deg': '°', 'pi': 'π',
+    'aacute': 'á', 'eacute': 'é', 'iacute': 'í', 'oacute': 'ó', 'uacute': 'ú',
+    'Aacute': 'Á', 'Eacute': 'É', 'Iacute': 'Í', 'Oacute': 'Ó', 'Uacute': 'Ú',
+    'agrave': 'à', 'egrave': 'è', 'igrave': 'ì', 'ograve': 'ò', 'ugrave': 'ù',
+    'acirc': 'â', 'ecirc': 'ê', 'icirc': 'î', 'ocirc': 'ô', 'ucirc': 'û',
+    'auml': 'ä', 'euml': 'ë', 'iuml': 'ï', 'ouml': 'ö', 'uuml': 'ü',
+    'Auml': 'Ä', 'Ouml': 'Ö', 'Uuml': 'Ü', 'szlig': 'ß',
+    'atilde': 'ã', 'otilde': 'õ', 'ntilde': 'ñ', 'Ntilde': 'Ñ',
+    'aring': 'å', 'Aring': 'Å', 'aelig': 'æ', 'oslash': 'ø', 'Oslash': 'Ø',
+    'ccedil': 'ç', 'Ccedil': 'Ç', 'amp': '&',
+  };
+
+  // Turns HTML codes from the Open Trivia Database into the letters they stand
+  // for, e.g. "Beyonc&eacute;" and "Who&#039;s". Unknown codes are left alone.
   static String decodeHtmlEntities(String text) {
-    return text
-        .replaceAll('&quot;', '"')
-        .replaceAll('&#039;', "'")
-        .replaceAll('&amp;', '&')
-        .replaceAll('&lt;', '<')
-        .replaceAll('&gt;', '>')
-        .replaceAll('&rsquo;', "'")
-        .replaceAll('&lsquo;', "'")
-        .replaceAll('&ldquo;', '"')
-        .replaceAll('&rdquo;', '"')
-        .replaceAll('&hellip;', '...')
-        .replaceAll('&deg;', '°');
+    return text.replaceAllMapped(RegExp(r'&(#[xX]?)?([0-9a-zA-Z]+);'), (match) {
+      final marker = match[1], code = match[2]!;
+      if (marker == null) return _htmlEntities[code] ?? match[0]!;
+      final number = int.tryParse(code, radix: marker.length == 2 ? 16 : 10);
+      return number == null || number > 0x10FFFF ? match[0]! : String.fromCharCode(number);
+    });
   }
 
   // Generates a unique ID for a question based on its text
@@ -29,7 +39,7 @@ class GameUtils {
     return base64Encode(bytes).replaceAll('=', '').substring(0, min(28, base64Encode(bytes).length));
   }
 
-  // Generates a random 6-character uppercase alphanumeric code
+  // Generates a random 6-character code for joining a private room
   static String generateRoomCode() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // Removed confusing chars like O, 0, I, 1
     return List.generate(6, (index) => chars[Random().nextInt(chars.length)]).join();
@@ -141,4 +151,3 @@ class GameUtils {
     return (questions..shuffle()).toList();
   }
 }
-//A private code generated for the game... private room

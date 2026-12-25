@@ -45,6 +45,9 @@ class PracticeController extends StateNotifier<GameRoomModel?> {
       questions = GameUtils.getFallbackQuestions();
     }
 
+    // The player may have left while the questions were loading.
+    if (!mounted) return;
+
     final user = _ref.read(currentUserProvider).value;
     
     state = GameRoomModel(
@@ -178,6 +181,8 @@ class PracticeController extends StateNotifier<GameRoomModel?> {
       abQuestions = [GameUtils.getFallbackQuestions().first];
     }
 
+    if (!mounted) return;
+
     state = state!.copyWith(
       status: 'arena_breaker',
       isArenaBreaker: true,
@@ -246,9 +251,9 @@ class PracticeController extends StateNotifier<GameRoomModel?> {
   }
 
   void forceAdvance() {
-    final user = _ref.read(currentUserProvider).value;
-    if (user != null) {
-      submitAnswer(user.uid, 'TIMEOUT', 0);
+    final room = state;
+    if (room != null) {
+      submitAnswer(room.player1['uid'], 'TIMEOUT', 0);
     }
   }
 }

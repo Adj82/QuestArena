@@ -166,7 +166,7 @@ class GuildVictoryCard extends StatelessWidget {
                 children: [
                    _StatMini(icon: Icons.stars_rounded, value: '+$xpEarned', label: 'GUILD XP', color: AppColors.purple),
                    const SizedBox(width: 40),
-                   _StatMini(icon: Icons.monetization_on_rounded, value: '+100', label: 'COINS', color: AppColors.gold),
+                   const _StatMini(icon: Icons.monetization_on_rounded, value: '+100', label: 'COINS', color: AppColors.gold),
                 ],
               ),
 

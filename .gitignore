@@ -44,5 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Firebase configuration
-lib/firebase_options.dart
+# Made by the Vercel build (see package.json)
+/flutter/
+/public/

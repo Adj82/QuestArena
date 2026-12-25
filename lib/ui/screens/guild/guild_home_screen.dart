@@ -23,14 +23,6 @@ class GuildHomeScreen extends ConsumerStatefulWidget {
 }
 
 class _GuildHomeScreenState extends ConsumerState<GuildHomeScreen> {
-  String? _selectedUid;
-
-  void _toggleProfile(String uid) {
-    setState(() {
-      _selectedUid = (_selectedUid == uid) ? null : uid;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final guildAsync = ref.watch(userGuildProvider);

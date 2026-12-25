@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/constants/colors.dart';
 import '../../core/constants/text_styles.dart';
@@ -250,7 +249,7 @@ class _AvatarGridTile extends StatelessWidget {
                 ).animate(target: isSelected ? 1 : 0).custom(
                   duration: 1.5.seconds,
                   builder: (context, value, child) {
-                    if (!isSelected) return child!;
+                    if (!isSelected) return child;
                     return Container(
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(

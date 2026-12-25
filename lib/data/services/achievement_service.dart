@@ -1,6 +1,7 @@
 // WHAT THIS FILE DOES:
 // Orchestrates achievement logic and triggers updates based on game events.
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/user_model.dart';
 import '../models/achievement_model.dart';
@@ -90,9 +91,6 @@ class AchievementService {
 
   /// Syncs all possible achievements based on current user stats.
   Future<void> syncAll(UserModel user) async {
-    print('Syncing achievements for user: ${user.uid}');
-    print('Stats: wins=${user.wins}, matches=${user.matchesPlayed}, streak=${user.highestWinStreak}');
-
     // Matches Played
     await _syncByType(user.uid, AchievementType.matchesPlayed, user.matchesPlayed);
     
@@ -122,8 +120,6 @@ class AchievementService {
 
     // Arena Breaker Wins
     await _syncByType(user.uid, AchievementType.arenaBreakerWins, user.arenaBreakerWins);
-    
-    print('Achievement sync complete.');
   }
 
   Future<Result<void>> claimReward(String uid, String achievementId) async {
@@ -148,7 +144,7 @@ class AchievementService {
           _onAchievementUnlocked(result.data!);
         }
       } else if (result is Failure) {
-        print('Error syncing achievement ${def['id']}: ${(result as Failure).error.message}');
+        debugPrint('Error syncing achievement ${def['id']}: ${(result as Failure).error.message}');
       }
     }
   }

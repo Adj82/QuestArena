@@ -1,11 +1,11 @@
 {
-    "name": "questarena",
-    "short_name": "questarena",
+    "name": "QuestArena",
+    "short_name": "QuestArena",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0A0F",
+    "theme_color": "#0A0A0F",
+    "description": "Real-time quiz battles with ranks, guilds and a leaderboard.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

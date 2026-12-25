@@ -23,7 +23,6 @@ class _GuildMatchmakingScreenState extends ConsumerState<GuildMatchmakingScreen>
   Timer? _countdownTimer;
   Timer? _requirementTimer;
   int _secondsRemaining = 5;
-  bool _requirementMet = false;
   int _requirementTimeLeft = 40;
 
   @override
@@ -180,7 +179,7 @@ class _GuildMatchmakingScreenState extends ConsumerState<GuildMatchmakingScreen>
         Expanded(
           child: membersAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, s) => Center(child: Text('Error loading members')),
+            error: (e, s) => const Center(child: Text('Error loading members')),
             data: (members) {
               return GridView.builder(
                 padding: const EdgeInsets.symmetric(horizontal: 24),

@@ -400,7 +400,7 @@ class GuildRepository {
         transaction.delete(_db.collection('guildBattleQueue').doc(opponent.guildId));
       });
     } catch (e) {
-      print('Matchmaking error: $e');
+      debugPrint('Matchmaking error: $e');
     }
   }
 

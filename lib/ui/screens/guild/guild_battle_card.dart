@@ -10,7 +10,6 @@ import '../../../providers/user_providers.dart';
 import '../game_screen.dart';
 import '../../widgets/category_picker_sheet.dart';
 import 'guild_matchmaking_screen.dart';
-import 'guild_result_screen.dart';
 
 class GuildBattleCard extends ConsumerStatefulWidget {
   final GuildModel guild;
@@ -63,8 +62,6 @@ class _GuildBattleCardState extends ConsumerState<GuildBattleCard> {
                 return _buildMatchmakingInProgressView();
               case GuildBattleStatus.live:
                 return _buildLiveBattleView(guild);
-              default:
-                return _buildLobbyView(user);
             }
           },
           loading: () => const Center(child: CircularProgressIndicator()),
@@ -231,57 +228,4 @@ class _GuildBattleCardState extends ConsumerState<GuildBattleCard> {
      }
   }
 
-  Widget _buildCompletedView(GuildModel guild, UserModel? user) {
-    final matchAsync = ref.watch(currentGuildBattleProvider);
-
-    return matchAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, s) => Text('Error: $e'),
-      data: (match) {
-        if (match == null) return _buildLobbyView(user);
-
-        final bool isGuildA = match.guildAId == guild.id;
-        final int myScore = isGuildA ? match.guildAScore : match.guildBScore;
-        final int oppScore = isGuildA ? match.guildBScore : match.guildAScore;
-        final bool isWin = myScore > oppScore;
-        final bool isDraw = myScore == oppScore;
-
-        return Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: AppColors.bgCard,
-            borderRadius: BorderRadius.circular(32),
-            border: Border.all(
-              color: isWin ? AppColors.teal : (isDraw ? AppColors.gold : AppColors.red),
-              width: 2,
-            ),
-          ),
-          child: Column(
-            children: [
-              Icon(
-                isWin ? Icons.emoji_events_rounded : (isDraw ? Icons.handshake_rounded : Icons.sentiment_very_dissatisfied_rounded), 
-                color: isWin ? AppColors.gold : (isDraw ? AppColors.gold : AppColors.red), 
-                size: 48,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                isWin ? 'GUILD VICTORY!' : (isDraw ? 'GUILD DRAW!' : 'GUILD DEFEAT'), 
-                style: AppTextStyles.headline.copyWith(color: isWin ? AppColors.gold : (isDraw ? AppColors.gold : AppColors.red), fontSize: 22),
-              ),
-              const SizedBox(height: 8),
-              Text('$myScore - $oppScore', style: AppTextStyles.display.copyWith(fontSize: 24)),
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => GuildResultScreen(matchId: match.id)));
-                },
-                style: ElevatedButton.styleFrom(backgroundColor: AppColors.surface, shape: const StadiumBorder()),
-                child: const Text('VIEW RESULTS', style: TextStyle(color: Colors.white, fontSize: 10)),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }

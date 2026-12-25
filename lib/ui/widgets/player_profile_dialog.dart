@@ -266,10 +266,10 @@ class _FriendActionButton extends ConsumerWidget {
     final isFriend = friends.any((f) => f.uid == uid);
     
     final incomingRequests = ref.watch(incomingRequestsProvider).value ?? [];
-    final receivedRequest = incomingRequests.any((r) => (r.data() as Map<String, dynamic>)['senderUid'] == uid);
+    final receivedRequest = incomingRequests.any((r) => r.data()['senderUid'] == uid);
     
     final outgoingRequests = ref.watch(outgoingRequestsProvider).value ?? [];
-    final sentRequest = outgoingRequests.any((r) => (r.data() as Map<String, dynamic>)['receiverUid'] == uid);
+    final sentRequest = outgoingRequests.any((r) => r.data()['receiverUid'] == uid);
 
     String label = 'ADD FRIEND';
     Color bgColor = AppColors.neonCyan;
@@ -288,8 +288,8 @@ class _FriendActionButton extends ConsumerWidget {
       bgColor = AppColors.gold;
       onPressed = () {
         // Find the request to pass data
-        final request = incomingRequests.firstWhere((r) => (r.data() as Map<String, dynamic>)['senderUid'] == uid);
-        _showRespondOptions(context, ref, request.id, request.data() as Map<String, dynamic>);
+        final request = incomingRequests.firstWhere((r) => r.data()['senderUid'] == uid);
+        _showRespondOptions(context, ref, request.id, request.data());
       };
     } else {
       onPressed = () async {
